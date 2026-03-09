@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* CycleBloom Palette — warm blush & mauve */
+    --background: 0.98 0.008 20;
+    --foreground: 0.22 0.025 15;
+
+    --card: 1 0.003 20;
+    --card-foreground: 0.22 0.025 15;
+
+    --popover: 1 0.003 20;
+    --popover-foreground: 0.22 0.025 15;
+
+    /* Primary = deep mauve-rose */
+    --primary: 0.48 0.12 5;
+    --primary-foreground: 0.99 0.003 20;
+
+    /* Secondary = blush */
+    --secondary: 0.93 0.025 15;
+    --secondary-foreground: 0.35 0.07 10;
+
+    --muted: 0.95 0.015 20;
+    --muted-foreground: 0.52 0.04 15;
+
+    /* Accent = warm dusty rose */
+    --accent: 0.92 0.035 15;
+    --accent-foreground: 0.35 0.07 10;
+
+    --destructive: 0.57 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.89 0.025 15;
+    --input: 0.89 0.025 15;
+    --ring: 0.55 0.1 5;
+
+    /* Phase colors */
+    --phase-menstrual: 0.58 0.18 18;
+    --phase-follicular: 0.6 0.12 150;
+    --phase-ovulatory: 0.72 0.15 80;
+    --phase-luteal: 0.6 0.1 310;
+
+    --chart-1: 0.63 0.16 18;
+    --chart-2: 0.58 0.13 150;
+    --chart-3: 0.68 0.14 80;
+    --chart-4: 0.58 0.1 310;
+    --chart-5: 0.55 0.12 5;
+
+    --sidebar: 0.98 0.008 20;
+    --sidebar-foreground: 0.22 0.025 15;
+    --sidebar-primary: 0.48 0.12 5;
+    --sidebar-primary-foreground: 0.99 0.003 20;
+    --sidebar-accent: 0.92 0.035 15;
+    --sidebar-accent-foreground: 0.35 0.07 10;
+    --sidebar-border: 0.89 0.025 15;
+    --sidebar-ring: 0.55 0.1 5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Phase color utilities */
+.phase-menstrual {
+  --phase-color: oklch(var(--phase-menstrual));
+}
+.phase-follicular {
+  --phase-color: oklch(var(--phase-follicular));
+}
+.phase-ovulatory {
+  --phase-color: oklch(var(--phase-ovulatory));
+}
+.phase-luteal {
+  --phase-color: oklch(var(--phase-luteal));
+}
+
+/* Bottom nav safe area */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Bloom background mesh */
+.bloom-bg {
+  background-image:
+    radial-gradient(ellipse at 20% 20%, oklch(0.92 0.06 10 / 0.5) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, oklch(0.9 0.04 310 / 0.4) 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 20%, oklch(0.94 0.04 50 / 0.3) 0%, transparent 45%);
+}
